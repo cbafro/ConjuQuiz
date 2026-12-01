@@ -30,6 +30,7 @@ import com.example.conjuquiz.results.ResultRoute
 import com.example.conjuquiz.results.ResultsScreen
 import com.example.conjuquiz.saved.RemoveSavedDialogContent
 import com.example.conjuquiz.saved.SavedAnswersScreen
+import com.example.conjuquiz.settings.SettingsRoute
 import com.example.conjuquiz.settings.SettingsScreen
 import com.example.conjuquiz.verbs.VerbDetailScreen
 import com.example.conjuquiz.verbs.VerbsScreen
@@ -104,7 +105,8 @@ fun AppNavigation() {
                     VerbDetailScreen(verb = key.verb)
                 }
                 entry<Settings> {
-                    SettingsScreen()
+                    SettingsRoute()
+
                 }
                 entry<ExitQuizDialog>(metadata = DialogSceneStrategy.dialog()) {
                     ExitQuizDialogContent(
