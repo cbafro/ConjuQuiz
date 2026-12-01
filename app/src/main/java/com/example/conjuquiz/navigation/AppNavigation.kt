@@ -18,6 +18,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -29,7 +31,9 @@ import com.example.conjuquiz.quiz.QuizScreen
 import com.example.conjuquiz.results.ResultRoute
 import com.example.conjuquiz.results.ResultsScreen
 import com.example.conjuquiz.saved.RemoveSavedDialogContent
+import com.example.conjuquiz.saved.SavedAnswersRoute
 import com.example.conjuquiz.saved.SavedAnswersScreen
+import com.example.conjuquiz.saved.SavedAnswersVM
 import com.example.conjuquiz.settings.SettingsRoute
 import com.example.conjuquiz.settings.SettingsScreen
 import com.example.conjuquiz.verbs.VerbDetailScreen
@@ -96,7 +100,8 @@ fun AppNavigation() {
                     )
                 }
                 entry<SavedAnswers> {
-                    SavedAnswersScreen(onRemove = { id -> backStack.add(RemoveSavedDialog(id)) })
+                    SavedAnswersRoute(onRemoveRequested =  { questionId -> backStack.add(
+                        RemoveSavedDialog(questionId))})
                 }
                 entry<Verbs> {
                     VerbsScreen(onVerbClick = { verb -> backStack.add(VerbDetail(verb)) })
@@ -114,9 +119,12 @@ fun AppNavigation() {
                         onStay = { backStack.pop() }
                     )
                 }
-                entry<RemoveSavedDialog>(metadata = DialogSceneStrategy.dialog()) {
+                entry<RemoveSavedDialog>
+//                (metadata = DialogSceneStrategy.dialog())
+                { key -> val vm : SavedAnswersVM = hiltViewModel()
                     RemoveSavedDialogContent(
-                        onRemove = { backStack.pop() },
+                        onRemove = { vm.removeAnswer(key.questionId)
+                            backStack.pop() },
                         onCancel = { backStack.pop() }
                     )
                 }
