@@ -26,6 +26,7 @@ import androidx.navigation3.ui.NavDisplay
 import com.example.conjuquiz.home.HomeScreen
 import com.example.conjuquiz.quiz.ExitQuizDialogContent
 import com.example.conjuquiz.quiz.QuizScreen
+import com.example.conjuquiz.results.ResultRoute
 import com.example.conjuquiz.results.ResultsScreen
 import com.example.conjuquiz.saved.RemoveSavedDialogContent
 import com.example.conjuquiz.saved.SavedAnswersScreen
@@ -86,9 +87,9 @@ fun AppNavigation() {
                         onFinished = { backStack.replaceTop(Results(1L)) }
                     )
                 }
-                entry<Results> { key ->
-                    ResultsScreen(
-                        resultId = key.resultId,
+                entry<Results> {
+                    ResultRoute( // update to route since nav 3 , hilt auto passes nav args so thie will a duplicate
+                        //resultId = key.resultId,
                         onTryAgain = { backStack.replaceTop(Quiz(1)) },
                         onBackToHome = { backStack.popToHome() }
                     )

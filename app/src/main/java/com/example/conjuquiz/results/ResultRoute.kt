@@ -7,7 +7,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 
 @Composable
-fun ResultRoute (  resultId:Long, onTryAgain: () -> Unit,onBackToHome: () -> Unit,viewModel: ResultsVM = hiltViewModel()
+fun ResultRoute (
+//    resultId:Long,
+    onTryAgain: () -> Unit,onBackToHome: () -> Unit,viewModel: ResultsVM = hiltViewModel()
     ) {
         val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 

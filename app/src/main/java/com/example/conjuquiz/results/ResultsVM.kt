@@ -20,7 +20,7 @@ class ResultsVM @Inject constructor(
 ) : ViewModel() {
 
 
-    private val resultId: Long = savedStateHandle["resultId"] ?: 0L
+    private val resultId: Long = savedStateHandle["resultId"] ?: 0L // 0l-> no results/null
 
     val uiState: StateFlow<ResultsUiState> = repository.observeResultById(resultId)
         .map { resultWithMistakes ->
