@@ -4,12 +4,13 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9428dfe5-e31f-4828-98b5-49d35031d3b4" name="Changes" comment="initial data layer established">
+    <list default="true" id="9428dfe5-e31f-4828-98b5-49d35031d3b4" name="Changes" comment="created the">
       <change afterPath="$PROJECT_DIR$/.idea/.name" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/results/ResultsUiState.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/results/ResultsVM.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/entities/QuizResultModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/entities/QuizResultModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/results/ResultsUiState.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/results/ResultsUiState.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -160,7 +161,8 @@
     <MESSAGE value="added rep interfaces &amp; their implementation" />
     <MESSAGE value="added some hilt modules" />
     <MESSAGE value="initial data layer established" />
-    <option name="LAST_COMMIT_MESSAGE" value="initial data layer established" />
+    <MESSAGE value="added the ResultUiState VM" />
+    <option name="LAST_COMMIT_MESSAGE" value="added the ResultUiState VM" />
   </component>
   <component name="play_dynamic_filters_status">
     <option name="appIdToCheckInfo">
