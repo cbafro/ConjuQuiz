@@ -26,6 +26,8 @@ import com.example.conjuquiz.ui.components.ErrorView
 import com.example.conjuquiz.ui.components.LoadingView
 import com.example.conjuquiz.ui.components.ScreenStatus
 import com.example.conjuquiz.ui.theme.ConjuQuizTheme
+import com.example.conjuquiz.verb.VerbUiState
+import com.example.conjuquiz.verb.VerbsUiState
 
 private val allVerbs = listOf(
     "Faire", "Aller", "Avoir", "Être", "Devoir", "Pouvoir", "Vouloir",
@@ -38,7 +40,7 @@ private val sampleConjugations = mapOf(
 )
 
 @Composable
-fun VerbsScreen(  uiState: VerbsUiState,onVerbClick: (verb: String) -> Unit, modifier: Modifier = Modifier) {
+fun VerbsScreen(uiState: VerbsUiState, onVerbClick: (verb: String) -> Unit, modifier: Modifier = Modifier) {
     LazyVerticalGrid(
         columns = GridCells.Adaptive(minSize = 120.dp),
         modifier = modifier.fillMaxSize(),
