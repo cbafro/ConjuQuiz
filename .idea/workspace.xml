@@ -9,14 +9,10 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9428dfe5-e31f-4828-98b5-49d35031d3b4" name="Changes" comment="added VerbssRoute and VerbRoute and updated screens #12">
+    <list default="true" id="9428dfe5-e31f-4828-98b5-49d35031d3b4" name="Changes" comment="added a separate verb package for its files and a verbVM  #12">
       <change afterPath="$PROJECT_DIR$/.idea/.name" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verb/VerbRoute.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verb/VerbUiState.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verb/VerbVM.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verbs/VerbRoute.kt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verbs/VerbsUiState.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verbs/VerbsUiState.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/navigation/AppNavigation.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/navigation/AppNavigation.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verbs/VerbsVM.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verbs/VerbsVM.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -186,7 +182,9 @@
     <MESSAGE value="added VerbsUiState (UI state) #12" />
     <MESSAGE value="added VerbsRep and VerbsVM (repository and  view model) #12" />
     <MESSAGE value="added VerbssRoute and VerbRoute and updated screens #12" />
-    <option name="LAST_COMMIT_MESSAGE" value="added VerbssRoute and VerbRoute and updated screens #12" />
+    <MESSAGE value="populated VerbssRoute and VerbRoute  #12" />
+    <MESSAGE value="added a separate verb package for its files and a verbVM  #12" />
+    <option name="LAST_COMMIT_MESSAGE" value="added a separate verb package for its files and a verbVM  #12" />
   </component>
   <component name="play_dynamic_filters_status">
     <option name="appIdToCheckInfo">
