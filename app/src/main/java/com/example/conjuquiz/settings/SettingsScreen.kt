@@ -31,8 +31,11 @@ import com.example.conjuquiz.ui.theme.ConjuQuizTheme
 private val themeOptions = listOf("System default", "Light", "Dark")
 
 @Composable
-fun SettingsScreen(modifier: Modifier = Modifier) {
-    var theme by rememberSaveable { mutableStateOf(themeOptions.first()) }
+fun SettingsScreen(
+    theme: String,
+    onThemeChange: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
     var reminders by rememberSaveable { mutableStateOf(false) }
 
     Column(
@@ -51,7 +54,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                     .heightIn(min = 48.dp)
                     .selectable(
                         selected = theme == option,
-                        onClick = { theme = option },
+                        onClick = { onThemeChange(option) },
                         role = Role.RadioButton
                     ),
                 verticalAlignment = Alignment.CenterVertically
@@ -84,5 +87,5 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
 @Preview(showBackground = true)
 @Composable
 private fun SettingsScreenPreview() {
-    ConjuQuizTheme { SettingsScreen() }
+    ConjuQuizTheme { SettingsScreen(theme = "System default", onThemeChange = {}) }
 }

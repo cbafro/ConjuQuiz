@@ -43,7 +43,10 @@ private val tabs = listOf(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AppNavigation() {
+fun AppNavigation(
+    theme: String,
+    onThemeChange: (String) -> Unit
+) {
     val backStack = rememberNavBackStack(Home)
     val currentTab = backStack.lastOrNull { key -> tabs.any { it.key == key } } ?: Home
 
@@ -103,7 +106,7 @@ fun AppNavigation() {
                     VerbDetailScreen(verb = key.verb)
                 }
                 entry<Settings> {
-                    SettingsScreen()
+                    SettingsScreen(theme = theme, onThemeChange = onThemeChange)
                 }
                 entry<ExitQuizDialog>(metadata = DialogSceneStrategy.dialog()) {
                     ExitQuizDialogContent(
