@@ -32,13 +32,6 @@ import com.example.conjuquiz.ui.components.LoadingView
 import com.example.conjuquiz.ui.components.ScreenStatus
 import com.example.conjuquiz.ui.theme.ConjuQuizTheme
 
-private data class Mistake(val yourAnswer: String, val correctAnswer: String)
-
-private val sampleMistakes = listOf(
-    Mistake("Je fait", "Je fais"),
-    Mistake("Il ont", "Il a"),
-)
-
 @Composable
 fun ResultsScreen(
     uiState: ResultsUiState,
@@ -46,25 +39,12 @@ fun ResultsScreen(
     onBackToHome: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-//    val correct = 2
-//    val total = 4
-//    val percent = correct * 100 / total
-
-    //  4 states
     when (uiState.status) {
         ScreenStatus.Loading -> LoadingView("Loading results...", modifier)
         ScreenStatus.Error -> ErrorView("Error loading results", onRetry = {}, modifier)
         ScreenStatus.Empty -> EmptyView("No results found.", modifier)
         ScreenStatus.Content -> {
-
-            val percent = if (uiState.total > 0) {
-                (uiState.correct * 100) / (uiState.total)
-
-            } else 0
-//        }
-//
-//
-//        }
+            val percent = if (uiState.total > 0) uiState.correct * 100 / uiState.total else 0
 
             Column(
                 modifier = modifier
@@ -87,32 +67,42 @@ fun ResultsScreen(
                     )
                     Text("$percent%", style = MaterialTheme.typography.headlineLarge)
                 }
-                Text("Good effort", style = MaterialTheme.typography.titleLarge)
-                Text("${uiState.correct} correct", style = MaterialTheme.typography.bodyLarge)
-                Text("${sampleMistakes.size} mistakes", style = MaterialTheme.typography.bodyLarge)
                 Text(
-                    "Mistakes",
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.fillMaxWidth()
+                    when {
+                        percent == 100 -> "Perfect!"
+                        percent >= 80 -> "Great job!"
+                        percent >= 50 -> "Good effort"
+                        else -> "Keep practising"
+                    },
+                    style = MaterialTheme.typography.titleLarge
                 )
-                sampleMistakes.forEach { mistake ->
-                    OutlinedCard(Modifier.fillMaxWidth()) {
-                        Row(
-                            modifier = Modifier.padding(12.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Icon(
-                                Icons.Filled.Close,
-                                contentDescription = "Incorrect",
-                                tint = MaterialTheme.colorScheme.error
-                            )
-                            Column {
-                                Text(mistake.yourAnswer, style = MaterialTheme.typography.bodyLarge)
-                                Text(
-                                    "Correct: ${mistake.correctAnswer}",
-                                    style = MaterialTheme.typography.bodyMedium
+                Text("${uiState.correct} correct", style = MaterialTheme.typography.bodyLarge)
+                Text("${uiState.mistakes.size} mistakes", style = MaterialTheme.typography.bodyLarge)
+                if (uiState.mistakes.isNotEmpty()) {
+                    Text(
+                        "Mistakes",
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    uiState.mistakes.forEach { (yourAnswer, correctAnswer) ->
+                        OutlinedCard(Modifier.fillMaxWidth()) {
+                            Row(
+                                modifier = Modifier.padding(12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Icon(
+                                    Icons.Filled.Close,
+                                    contentDescription = "Incorrect",
+                                    tint = MaterialTheme.colorScheme.error
                                 )
+                                Column {
+                                    Text(yourAnswer, style = MaterialTheme.typography.bodyLarge)
+                                    Text(
+                                        "Correct: $correctAnswer",
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+                                }
                             }
                         }
                     }
@@ -129,16 +119,23 @@ fun ResultsScreen(
         }
     }
 }
+
 @Preview(showBackground = true)
 @Composable
 private fun ResultsScreenPreview() {
-    ConjuQuizTheme { ResultsScreen( uiState = ResultsUiState(
-        correct = 2,
-        total = 4,
-        mistakes = listOf(
-            "Je fait" to "Je fais",
-            "Il ont" to "Il a"
-        ),
-        status = ScreenStatus.Content
-    ), onTryAgain = {}, onBackToHome = {}) }
+    ConjuQuizTheme {
+        ResultsScreen(
+            uiState = ResultsUiState(
+                correct = 3,
+                total = 5,
+                mistakes = listOf(
+                    "Nous avont faim." to "avons",
+                    "Ils a deux frères." to "ont"
+                ),
+                status = ScreenStatus.Content
+            ),
+            onTryAgain = {},
+            onBackToHome = {}
+        )
+    }
 }
