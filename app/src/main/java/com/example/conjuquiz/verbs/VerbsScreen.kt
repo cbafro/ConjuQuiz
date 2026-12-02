@@ -26,6 +26,8 @@ import com.example.conjuquiz.ui.components.ErrorView
 import com.example.conjuquiz.ui.components.LoadingView
 import com.example.conjuquiz.ui.components.ScreenStatus
 import com.example.conjuquiz.ui.theme.ConjuQuizTheme
+import com.example.conjuquiz.verb.VerbUiState
+import com.example.conjuquiz.verb.VerbsUiState
 
 private val allVerbs = listOf(
     "Faire", "Aller", "Avoir", "Être", "Devoir", "Pouvoir", "Vouloir",
@@ -38,7 +40,7 @@ private val sampleConjugations = mapOf(
 )
 
 @Composable
-fun VerbsScreen(onVerbClick: (verb: String) -> Unit, modifier: Modifier = Modifier) {
+fun VerbsScreen(uiState: VerbsUiState, onVerbClick: (verb: String) -> Unit, modifier: Modifier = Modifier) {
     LazyVerticalGrid(
         columns = GridCells.Adaptive(minSize = 120.dp),
         modifier = modifier.fillMaxSize(),
@@ -49,7 +51,7 @@ fun VerbsScreen(onVerbClick: (verb: String) -> Unit, modifier: Modifier = Modifi
         item(span = { GridItemSpan(maxLineSpan) }) {
             Text("All verbs", style = MaterialTheme.typography.titleLarge)
         }
-        items(allVerbs) { verb ->
+        items(uiState.verbs) { verb ->
             OutlinedCard(
                 onClick = { onVerbClick(verb) },
                 modifier = Modifier.heightIn(min = 48.dp)
@@ -67,28 +69,28 @@ fun VerbsScreen(onVerbClick: (verb: String) -> Unit, modifier: Modifier = Modifi
 
 @Composable
 fun VerbDetailScreen(
-    verb: String,
+    uiState: VerbUiState,
     modifier: Modifier = Modifier,
     status: ScreenStatus = ScreenStatus.Content,
     onRetry: () -> Unit = {}
 ) {
-    val forms = sampleConjugations[verb].orEmpty()
+    val forms = sampleConjugations[uiState.verb].orEmpty()
     when {
         status == ScreenStatus.Loading -> LoadingView("Loading conjugations…", modifier)
         status == ScreenStatus.Error -> ErrorView("Error loading conjugations", onRetry, modifier)
-        forms.isEmpty() -> EmptyView("No conjugations for $verb yet.", modifier)
+        forms.isEmpty() -> EmptyView("No conjugations for ${uiState.verb} verb yet.", modifier)
         else -> LazyColumn(
             modifier = modifier.fillMaxSize(),
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             item {
-                Text(verb, style = MaterialTheme.typography.headlineMedium)
+                Text(uiState.verb, style = MaterialTheme.typography.headlineMedium)
             }
             item {
-                Text("Présent", style = MaterialTheme.typography.titleMedium)
+                Text(uiState.tense, style = MaterialTheme.typography.titleMedium)
             }
-            items(forms) { form ->
+            items(uiState.personForms) { form ->
                 Text(form, style = MaterialTheme.typography.bodyLarge)
             }
         }
@@ -98,11 +100,16 @@ fun VerbDetailScreen(
 @Preview(showBackground = true)
 @Composable
 private fun VerbsScreenPreview() {
-    ConjuQuizTheme { VerbsScreen(onVerbClick = {}) }
+    ConjuQuizTheme { VerbsScreen(uiState = VerbsUiState(allVerbs), onVerbClick = {}) }
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun VerbDetailPreview() {
-    ConjuQuizTheme { VerbDetailScreen(verb = "Avoir") }
+    ConjuQuizTheme { VerbDetailScreen(uiState = VerbUiState(
+        verb = "Avoir",
+        tense = "Présent",
+        personForms  = listOf("j'ai", "tu as", "il/elle a"),
+        status = ScreenStatus.Content
+    )) }
 }

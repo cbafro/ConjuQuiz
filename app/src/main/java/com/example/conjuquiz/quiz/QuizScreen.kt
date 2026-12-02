@@ -18,55 +18,70 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.conjuquiz.ui.components.ConfirmDialog
 import com.example.conjuquiz.ui.components.ErrorView
 import com.example.conjuquiz.ui.components.LoadingView
-import com.example.conjuquiz.ui.components.ScreenStatus
 import com.example.conjuquiz.ui.theme.ConjuQuizTheme
 
-private data class Question(val sentence: String, val verb: String, val answer: String)
+@Composable
+fun QuizRoute(
+    level: Int,
+    onFinished: (resultId: Long) -> Unit,
+    viewModel: QuizVM = hiltViewModel<QuizVM, QuizVM.Factory>(
+        creationCallback = { factory -> factory.create(level) }
+    )
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
 
-private val sampleQuestions = listOf(
-    Question("Je ____ des allergies au pollen.", "avoir", "ai"),
-    Question("Tu ____ un chat.", "avoir", "as"),
-    Question("Nous ____ faim.", "avoir", "avons"),
-    Question("Ils ____ deux frères.", "avoir", "ont"),
-)
+    LaunchedEffect(state.finishedResultId) {
+        state.finishedResultId?.let(onFinished)
+    }
+
+    QuizScreen(
+        state = state,
+        onAnswerChange = viewModel::onAnswerChange,
+        onSubmit = viewModel::submit,
+        onNext = viewModel::next,
+        onSave = viewModel::save,
+        onRetry = viewModel::load
+    )
+}
 
 @Composable
 fun QuizScreen(
-    level: Int,
-    onFinished: () -> Unit,
-    modifier: Modifier = Modifier,
-    status: ScreenStatus = ScreenStatus.Content,
-    onRetry: () -> Unit = {}
+    state: QuizUiState,
+    onAnswerChange: (String) -> Unit,
+    onSubmit: () -> Unit,
+    onNext: () -> Unit,
+    onSave: () -> Unit,
+    onRetry: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
-    when (status) {
-        ScreenStatus.Loading -> LoadingView("Loading question…", modifier)
-        ScreenStatus.Error -> ErrorView("Error loading question", onRetry, modifier)
-        ScreenStatus.Content, ScreenStatus.Empty -> QuizContent(level, onFinished, modifier)
+    when {
+        state.isLoading -> LoadingView("Loading question…", modifier)
+        state.isError -> ErrorView("Error loading question", onRetry, modifier)
+        else -> QuizContent(state, onAnswerChange, onSubmit, onNext, onSave, modifier)
     }
 }
 
 @Composable
-private fun QuizContent(level: Int, onFinished: () -> Unit, modifier: Modifier = Modifier) {
-    var index by rememberSaveable { mutableIntStateOf(0) }
-    var answer by rememberSaveable { mutableStateOf("") }
-    var checked by rememberSaveable { mutableStateOf(false) }
-    var saved by rememberSaveable { mutableStateOf(false) }
-
-    val question = sampleQuestions[index]
-    val correct = answer.trim().equals(question.answer, ignoreCase = true)
-    val isLast = index == sampleQuestions.lastIndex
+private fun QuizContent(
+    state: QuizUiState,
+    onAnswerChange: (String) -> Unit,
+    onSubmit: () -> Unit,
+    onNext: () -> Unit,
+    onSave: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val question = state.current ?: return
 
     Column(
         modifier = modifier
@@ -76,45 +91,37 @@ private fun QuizContent(level: Int, onFinished: () -> Unit, modifier: Modifier =
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(
-            "Level $level · Question ${index + 1} of ${sampleQuestions.size}",
+            "Level ${state.level} · Question ${state.index + 1} of ${state.questions.size}",
             style = MaterialTheme.typography.titleMedium
         )
         Text("${question.sentence} (${question.verb})", style = MaterialTheme.typography.headlineSmall)
         OutlinedTextField(
-            value = answer,
-            onValueChange = { answer = it },
+            value = state.answer,
+            onValueChange = onAnswerChange,
             label = { Text("Type answer") },
             singleLine = true,
-            enabled = !checked,
+            enabled = !state.checked,
             modifier = Modifier.fillMaxWidth()
         )
-        if (!checked) {
+        if (!state.checked) {
             Button(
-                onClick = { checked = true },
-                enabled = answer.isNotBlank(),
+                onClick = onSubmit,
+                enabled = state.answer.isNotBlank(),
                 modifier = Modifier.fillMaxWidth()
             ) { Text("Submit") }
         } else {
-            FeedbackRow(correct = correct, correctAnswer = question.answer)
+            FeedbackRow(correct = state.isCorrect, correctAnswer = question.correctAnswer)
             Button(
-                onClick = {
-                    if (isLast) {
-                        onFinished()
-                    } else {
-                        index++
-                        answer = ""
-                        checked = false
-                        saved = false
-                    }
-                },
+                onClick = onNext,
+                enabled = !state.isSaving,
                 modifier = Modifier.fillMaxWidth()
-            ) { Text(if (isLast) "See results" else "Next question") }
-            if (correct) {
+            ) { Text(if (state.isLast) "See results" else "Next question") }
+            if (state.isCorrect) {
                 OutlinedButton(
-                    onClick = { saved = true },
-                    enabled = !saved,
+                    onClick = onSave,
+                    enabled = !state.saved,
                     modifier = Modifier.fillMaxWidth()
-                ) { Text(if (saved) "Saved" else "Save question") }
+                ) { Text(if (state.saved) "Saved" else "Save question") }
             }
         }
     }
@@ -152,20 +159,28 @@ fun ExitQuizDialogContent(onLeave: () -> Unit, onStay: () -> Unit) {
     )
 }
 
+private val previewState = QuizUiState(
+    isLoading = false,
+    questions = listOf(QuizQuestion("Tu ____ un chat.", "avoir", listOf("as", "tu as"), "as")),
+    answer = "as",
+    checked = true,
+    isCorrect = true
+)
+
 @Preview(showBackground = true)
 @Composable
 private fun QuizContentPreview() {
-    ConjuQuizTheme { QuizScreen(level = 1, onFinished = {}) }
+    ConjuQuizTheme { QuizScreen(previewState, {}, {}, {}, {}, {}) }
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun QuizLoadingPreview() {
-    ConjuQuizTheme { QuizScreen(level = 1, onFinished = {}, status = ScreenStatus.Loading) }
+    ConjuQuizTheme { QuizScreen(QuizUiState(isLoading = true), {}, {}, {}, {}, {}) }
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun QuizErrorPreview() {
-    ConjuQuizTheme { QuizScreen(level = 1, onFinished = {}, status = ScreenStatus.Error) }
+    ConjuQuizTheme { QuizScreen(QuizUiState(isLoading = false, isError = true), {}, {}, {}, {}, {}) }
 }

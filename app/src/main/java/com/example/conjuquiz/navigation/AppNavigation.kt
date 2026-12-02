@@ -18,20 +18,24 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.scene.DialogSceneStrategy
 import androidx.navigation3.ui.NavDisplay
 import com.example.conjuquiz.home.HomeScreen
 import com.example.conjuquiz.quiz.ExitQuizDialogContent
-import com.example.conjuquiz.quiz.QuizScreen
-import com.example.conjuquiz.results.ResultsScreen
+import com.example.conjuquiz.quiz.QuizRoute
+import com.example.conjuquiz.results.ResultRoute
 import com.example.conjuquiz.saved.RemoveSavedDialogContent
-import com.example.conjuquiz.saved.SavedAnswersScreen
-import com.example.conjuquiz.settings.SettingsScreen
-import com.example.conjuquiz.verbs.VerbDetailScreen
-import com.example.conjuquiz.verbs.VerbsScreen
+import com.example.conjuquiz.saved.SavedAnswersRoute
+import com.example.conjuquiz.saved.SavedAnswersVM
+import com.example.conjuquiz.settings.SettingsRoute
+import com.example.conjuquiz.verb.VerbRoute
+import com.example.conjuquiz.verbs.VerbssRoute
 
 private data class Tab(val key: NavKey, val label: String, val icon: ImageVector)
 
@@ -75,35 +79,41 @@ fun AppNavigation() {
             backStack = backStack,
             modifier = Modifier.padding(innerPadding),
             onBack = { backStack.goBack() },
+            entryDecorators = listOf(
+                rememberSaveableStateHolderNavEntryDecorator(),
+                rememberViewModelStoreNavEntryDecorator()
+            ),
             sceneStrategy = remember { DialogSceneStrategy<NavKey>() },
             entryProvider = entryProvider {
                 entry<Home> {
                     HomeScreen(onBeginQuiz = { level -> backStack.add(Quiz(level)) })
                 }
                 entry<Quiz> { key ->
-                    QuizScreen(
+                    QuizRoute(
                         level = key.level,
-                        onFinished = { backStack.replaceTop(Results(1L)) }
+                        onFinished = { resultId -> backStack.replaceTop(Results(resultId)) }
                     )
                 }
                 entry<Results> { key ->
-                    ResultsScreen(
+                    ResultRoute(
                         resultId = key.resultId,
-                        onTryAgain = { backStack.replaceTop(Quiz(1)) },
+                        onTryAgain = { level -> backStack.replaceTop(Quiz(level)) },
                         onBackToHome = { backStack.popToHome() }
                     )
                 }
                 entry<SavedAnswers> {
-                    SavedAnswersScreen(onRemove = { id -> backStack.add(RemoveSavedDialog(id)) })
+                    SavedAnswersRoute(onRemoveRequested = { questionId ->
+                        backStack.add(RemoveSavedDialog(questionId))
+                    })
                 }
                 entry<Verbs> {
-                    VerbsScreen(onVerbClick = { verb -> backStack.add(VerbDetail(verb)) })
+                    VerbssRoute(onVerbClick = { verb -> backStack.add(VerbDetail(verb)) })
                 }
-                entry<VerbDetail> { key ->
-                    VerbDetailScreen(verb = key.verb)
+                entry<VerbDetail> {
+                    VerbRoute()
                 }
                 entry<Settings> {
-                    SettingsScreen()
+                    SettingsRoute()
                 }
                 entry<ExitQuizDialog>(metadata = DialogSceneStrategy.dialog()) {
                     ExitQuizDialogContent(
@@ -111,9 +121,13 @@ fun AppNavigation() {
                         onStay = { backStack.pop() }
                     )
                 }
-                entry<RemoveSavedDialog>(metadata = DialogSceneStrategy.dialog()) {
+                entry<RemoveSavedDialog> { key ->
+                    val vm: SavedAnswersVM = hiltViewModel()
                     RemoveSavedDialogContent(
-                        onRemove = { backStack.pop() },
+                        onRemove = {
+                            vm.removeAnswer(key.questionId)
+                            backStack.pop()
+                        },
                         onCancel = { backStack.pop() }
                     )
                 }

@@ -31,9 +31,9 @@ import com.example.conjuquiz.ui.theme.ConjuQuizTheme
 private val themeOptions = listOf("System default", "Light", "Dark")
 
 @Composable
-fun SettingsScreen(modifier: Modifier = Modifier) {
-    var theme by rememberSaveable { mutableStateOf(themeOptions.first()) }
-    var reminders by rememberSaveable { mutableStateOf(false) }
+fun SettingsScreen( uiState: SettingsUiState, onThemeSelected: (String) -> Unit,
+                    onRemindersToggled: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+
 
     Column(
         modifier = modifier
@@ -50,13 +50,13 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                     .fillMaxWidth()
                     .heightIn(min = 48.dp)
                     .selectable(
-                        selected = theme == option,
-                        onClick = { theme = option },
+                        selected = uiState.theme == option, // reads from the ui state
+                        onClick = { onThemeSelected (option) }, //sends to VM
                         role = Role.RadioButton
                     ),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                RadioButton(selected = theme == option, onClick = null)
+                RadioButton(selected = uiState.theme == option, onClick = null)
                 Text(option, modifier = Modifier.padding(start = 12.dp))
             }
         }
@@ -66,8 +66,8 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                 .fillMaxWidth()
                 .heightIn(min = 48.dp)
                 .toggleable(
-                    value = reminders,
-                    onValueChange = { reminders = it },
+                    value = uiState.reminders, //reads from the ui state
+                    onValueChange = { onRemindersToggled  }, // sends to the VM
                     role = Role.Switch
                 ),
             verticalAlignment = Alignment.CenterVertically
@@ -76,7 +76,7 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
                 Text("Daily practice reminder", style = MaterialTheme.typography.bodyLarge)
                 Text("Get one notification a day", style = MaterialTheme.typography.bodySmall)
             }
-            Switch(checked = reminders, onCheckedChange = null)
+            Switch(checked = uiState.reminders, onCheckedChange = null)
         }
     }
 }
@@ -84,5 +84,5 @@ fun SettingsScreen(modifier: Modifier = Modifier) {
 @Preview(showBackground = true)
 @Composable
 private fun SettingsScreenPreview() {
-    ConjuQuizTheme { SettingsScreen() }
+    ConjuQuizTheme { SettingsScreen( uiState = SettingsUiState(theme = "System default", reminders = false),onThemeSelected = {},onRemindersToggled = {})  }
 }

@@ -30,19 +30,20 @@ import com.example.conjuquiz.ui.theme.ConjuQuizTheme
 private data class SavedAnswer(val id: Long, val sentence: String)
 
 private val sampleSaved = listOf(
-    SavedAnswer(1, "Je fais les devoirs"),
-    SavedAnswer(2, "Tu as mon cœur"),
-    SavedAnswer(3, "Il a un gâteau"),
+    SavedAnswerr(1, "Je fais les devoirs"),
+    SavedAnswerr(2, "Tu as mon cœur"),
+    SavedAnswerr(3, "Il a un gâteau"),
 )
 
 @Composable
 fun SavedAnswersScreen(
+    uiState: SavedAnswerUiState,
     onRemove: (questionId: Long) -> Unit,
     modifier: Modifier = Modifier,
-    status: ScreenStatus = ScreenStatus.Content,
+//    status: ScreenStatus = ScreenStatus.Content,
     onRetry: () -> Unit = {}
 ) {
-    when (status) {
+    when (uiState.status) {
         ScreenStatus.Loading -> LoadingView("Loading answers…", modifier)
         ScreenStatus.Error -> ErrorView("Error loading answers", onRetry, modifier)
         ScreenStatus.Empty -> EmptyView("No saved answers yet.", modifier)
@@ -54,7 +55,7 @@ fun SavedAnswersScreen(
             item {
                 Text("Saved Answers", style = MaterialTheme.typography.titleLarge)
             }
-            items(sampleSaved, key = { it.id }) { saved ->
+            items(uiState.items, key = { it.id }) { saved ->
                 OutlinedCard(Modifier.fillMaxWidth()) {
                     Row(
                         modifier = Modifier.padding(start = 16.dp),
@@ -93,23 +94,47 @@ fun RemoveSavedDialogContent(onRemove: () -> Unit, onCancel: () -> Unit) {
 @Preview(showBackground = true)
 @Composable
 private fun SavedAnswersPreview() {
-    ConjuQuizTheme { SavedAnswersScreen(onRemove = {}) }
+    ConjuQuizTheme { SavedAnswersScreen(
+        uiState = SavedAnswerUiState(
+            items = listOf(SavedAnswerr(1, "Je fais les devoirs"), SavedAnswerr(2, "Tu as mon cœur")),
+            status = ScreenStatus.Content),
+        onRemove = {}
+    ) }
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun SavedAnswersLoadingPreview() {
-    ConjuQuizTheme { SavedAnswersScreen(onRemove = {}, status = ScreenStatus.Loading) }
+    ConjuQuizTheme {
+        SavedAnswersScreen(
+            uiState = SavedAnswerUiState(
+                items = sampleSaved,
+                status = ScreenStatus.Loading
+            ), onRemove = {})
+    }
+
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun SavedAnswersErrorPreview() {
-    ConjuQuizTheme { SavedAnswersScreen(onRemove = {}, status = ScreenStatus.Error) }
+    ConjuQuizTheme {
+        SavedAnswersScreen(
+            uiState = SavedAnswerUiState(
+
+                status = ScreenStatus.Error
+            ),
+            onRemove = {}
+        )
+    }
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun SavedAnswersEmptyPreview() {
-    ConjuQuizTheme { SavedAnswersScreen(onRemove = {}, status = ScreenStatus.Empty) }
+    ConjuQuizTheme { SavedAnswersScreen(
+        uiState = SavedAnswerUiState(
+            status = ScreenStatus.Empty),
+        onRemove = {}
+    ) }
 }
