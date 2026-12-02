@@ -9,10 +9,10 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9428dfe5-e31f-4828-98b5-49d35031d3b4" name="Changes" comment="added a separate verb package for its files and a verbVM  #12">
+    <list default="true" id="9428dfe5-e31f-4828-98b5-49d35031d3b4" name="Changes" comment="update the AppNavigation #14">
       <change afterPath="$PROJECT_DIR$/.idea/.name" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/navigation/AppNavigation.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/navigation/AppNavigation.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verbs/VerbsVM.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verbs/VerbsVM.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/data/reps/FakeResultRep.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verbs/VerbsScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verbs/VerbsScreen.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -33,8 +33,8 @@
       <list>
         <option value="Class" />
         <option value="Kotlin Interface" />
-        <option value="Kotlin File" />
         <option value="Kotlin Class" />
+        <option value="Kotlin File" />
       </list>
     </option>
   </component>
@@ -184,7 +184,9 @@
     <MESSAGE value="added VerbssRoute and VerbRoute and updated screens #12" />
     <MESSAGE value="populated VerbssRoute and VerbRoute  #12" />
     <MESSAGE value="added a separate verb package for its files and a verbVM  #12" />
-    <option name="LAST_COMMIT_MESSAGE" value="added a separate verb package for its files and a verbVM  #12" />
+    <MESSAGE value="fixed the verbsVM" />
+    <MESSAGE value="update the AppNavigation #14" />
+    <option name="LAST_COMMIT_MESSAGE" value="update the AppNavigation #14" />
   </component>
   <component name="play_dynamic_filters_status">
     <option name="appIdToCheckInfo">
