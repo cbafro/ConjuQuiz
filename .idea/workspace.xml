@@ -9,12 +9,14 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9428dfe5-e31f-4828-98b5-49d35031d3b4" name="Changes" comment="added VerbsRep and VerbsVM (repository and  view model) #12">
+    <list default="true" id="9428dfe5-e31f-4828-98b5-49d35031d3b4" name="Changes" comment="added VerbssRoute and VerbRoute and updated screens #12">
       <change afterPath="$PROJECT_DIR$/.idea/.name" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verbs/VerbRoute.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verbs/VerbssRoute.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verb/VerbRoute.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verb/VerbUiState.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verb/VerbVM.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verbs/VerbsScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verbs/VerbsScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verbs/VerbRoute.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verbs/VerbsUiState.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/conjuquiz/verbs/VerbsUiState.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -81,6 +83,11 @@
     &quot;show.migrate.to.gradle.popup&quot;: &quot;false&quot;
   }
 }</component>
+  <component name="RecentsManager">
+    <key name="K2MoveDeclarationsDialog.RECENT_PACKAGE_KEY">
+      <recent name="com.example.conjuquiz.verb" />
+    </key>
+  </component>
   <component name="RunManager">
     <configuration name="app" type="AndroidRunConfigurationType" factoryName="Android App" activateToolWindowBeforeRun="false">
       <module name="ConjuQuiz.app" />
@@ -178,7 +185,8 @@
     <MESSAGE value="updated the AppNavigation #14" />
     <MESSAGE value="added VerbsUiState (UI state) #12" />
     <MESSAGE value="added VerbsRep and VerbsVM (repository and  view model) #12" />
-    <option name="LAST_COMMIT_MESSAGE" value="added VerbsRep and VerbsVM (repository and  view model) #12" />
+    <MESSAGE value="added VerbssRoute and VerbRoute and updated screens #12" />
+    <option name="LAST_COMMIT_MESSAGE" value="added VerbssRoute and VerbRoute and updated screens #12" />
   </component>
   <component name="play_dynamic_filters_status">
     <option name="appIdToCheckInfo">
