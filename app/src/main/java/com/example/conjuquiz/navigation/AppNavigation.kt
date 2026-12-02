@@ -36,8 +36,10 @@ import com.example.conjuquiz.saved.SavedAnswersScreen
 import com.example.conjuquiz.saved.SavedAnswersVM
 import com.example.conjuquiz.settings.SettingsRoute
 import com.example.conjuquiz.settings.SettingsScreen
+import com.example.conjuquiz.verb.VerbRoute
 import com.example.conjuquiz.verbs.VerbDetailScreen
 import com.example.conjuquiz.verbs.VerbsScreen
+import com.example.conjuquiz.verbs.VerbssRoute
 
 private data class Tab(val key: NavKey, val label: String, val icon: ImageVector)
 
@@ -104,10 +106,10 @@ fun AppNavigation() {
                         RemoveSavedDialog(questionId))})
                 }
                 entry<Verbs> {
-                    VerbsScreen(onVerbClick = { verb -> backStack.add(VerbDetail(verb)) })
+                    VerbssRoute( onVerbClick = {verb -> backStack.add(VerbDetail(verb))})
                 }
                 entry<VerbDetail> { key ->
-                    VerbDetailScreen(verb = key.verb)
+                    VerbRoute()
                 }
                 entry<Settings> {
                     SettingsRoute()
