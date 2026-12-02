@@ -28,14 +28,22 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.conjuquiz.ui.theme.ConjuQuizTheme
 
+// these strings must match what MainActivity checks ("Dark", "Light", anything else = system)
 private val themeOptions = listOf("System default", "Light", "Dark")
 
+/**
+ * the settings screen: theme picker and the daily reminder switch
+ * the theme state is owned by MainActivity and passed in so picking an option here actually changes the theme
+ * @param theme the currently selected theme
+ * @param onThemeChange called with the new theme when the user taps an option
+ */
 @Composable
 fun SettingsScreen(
     theme: String,
     onThemeChange: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    // TODO: save this setting and schedule the actual notification
     var reminders by rememberSaveable { mutableStateOf(false) }
 
     Column(
@@ -46,6 +54,8 @@ fun SettingsScreen(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Text("Settings", style = MaterialTheme.typography.titleLarge)
+
+        // theme section: one row per option
         Text("Theme", style = MaterialTheme.typography.titleMedium)
         themeOptions.forEach { option ->
             Row(
@@ -59,11 +69,13 @@ fun SettingsScreen(
                     ),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                // onClick is null because the row above already handles the click
                 RadioButton(selected = theme == option, onClick = null)
                 Text(option, modifier = Modifier.padding(start = 12.dp))
             }
         }
         HorizontalDivider()
+        // reminder section: the whole row toggles the switch
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -75,6 +87,7 @@ fun SettingsScreen(
                 ),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            // label text takes up all the space the switch doesn't need
             Column(Modifier.weight(1f)) {
                 Text("Daily practice reminder", style = MaterialTheme.typography.bodyLarge)
                 Text("Get one notification a day", style = MaterialTheme.typography.bodySmall)

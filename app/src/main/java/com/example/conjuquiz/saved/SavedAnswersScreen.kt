@@ -26,7 +26,7 @@ import com.example.conjuquiz.ui.components.ErrorView
 import com.example.conjuquiz.ui.components.LoadingView
 import com.example.conjuquiz.ui.components.ScreenStatus
 import com.example.conjuquiz.ui.theme.ConjuQuizTheme
-
+// one saved answer: an id to identify it and the sentence the user saved
 private data class SavedAnswer(val id: Long, val sentence: String)
 
 private val sampleSaved = listOf(
@@ -35,6 +35,13 @@ private val sampleSaved = listOf(
     SavedAnswer(3, "Il a un gâteau"),
 )
 
+/**
+ * shows the list of answers the user saved during quizzes
+ * displays a loading, error, empty, or list view depending on the status
+ * @param onRemove called with the saved answer's id when the user taps the delete button
+ * @param status which view to show (defaults to the normal list)
+ * @param onRetry called when the user taps retry on the error view
+ */
 @Composable
 fun SavedAnswersScreen(
     onRemove: (questionId: Long) -> Unit,
@@ -42,6 +49,7 @@ fun SavedAnswersScreen(
     status: ScreenStatus = ScreenStatus.Content,
     onRetry: () -> Unit = {}
 ) {
+    // pick which view to show based on the current status
     when (status) {
         ScreenStatus.Loading -> LoadingView("Loading answers…", modifier)
         ScreenStatus.Error -> ErrorView("Error loading answers", onRetry, modifier)
@@ -54,6 +62,9 @@ fun SavedAnswersScreen(
             item {
                 Text("Saved Answers", style = MaterialTheme.typography.titleLarge)
             }
+
+            // one card per saved answer
+            // the key lets Compose track each item by id so removing one animates correctly
             items(sampleSaved, key = { it.id }) { saved ->
                 OutlinedCard(Modifier.fillMaxWidth()) {
                     Row(
@@ -78,6 +89,11 @@ fun SavedAnswersScreen(
     }
 }
 
+/**
+ * confirmation dialog shown before removing a saved answer.
+ * @param onRemove called when the user confirms the removal
+ * @param onCancel called when the user backs out
+ */
 @Composable
 fun RemoveSavedDialogContent(onRemove: () -> Unit, onCancel: () -> Unit) {
     ConfirmDialog(

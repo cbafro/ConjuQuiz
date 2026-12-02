@@ -17,7 +17,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            // TODO: save this setting so it persists between launches
             var theme by rememberSaveable { mutableStateOf("System default") }
+
+            // turns the picked theme into dark/light/system default
             val darkTheme = when (theme) {
                 "Dark" -> true
                 "Light" -> false
@@ -25,6 +28,8 @@ class MainActivity : ComponentActivity() {
             }
 
             ConjuQuizTheme(darkTheme = darkTheme) {
+                // the theme state lives here and is passed down to the Settings screen, so
+                // changing it there recolors the whole app
                 AppNavigation(
                     theme = theme,
                     onThemeChange = { theme = it }
