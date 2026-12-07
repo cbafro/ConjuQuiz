@@ -5,16 +5,13 @@ import androidx.compose.runtime.getValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.conjuquiz.verbs.VerbDetailScreen
-import com.example.conjuquiz.verbs.VerbsVM
 
 @Composable
-fun VerbRoute(
-    viewModel: VerbVM = hiltViewModel()
-) {
+fun VerbRoute(verb: String) {
+    val viewModel = hiltViewModel<VerbVM, VerbVM.Factory>(
+        creationCallback = { factory -> factory.create(verb) }
+    )
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    VerbDetailScreen(
-        uiState = uiState,
-        onRetry = { }
-    )
+    VerbDetailScreen(uiState = uiState, onRetry = viewModel::load)
 }

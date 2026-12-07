@@ -130,8 +130,8 @@ fun AppNavigation(
                 entry<Verbs> {
                     VerbssRoute(onVerbClick = { verb -> backStack.add(VerbDetail(verb)) })
                 }
-                entry<VerbDetail> {
-                    VerbRoute()
+                entry<VerbDetail> { key ->
+                    VerbRoute(verb = key.verb)
                 }
                 entry<Settings> {
                     SettingsRoute()
