@@ -10,6 +10,7 @@ fun ResultRoute(
     resultId: Long,
     onTryAgain: (level: Int) -> Unit,
     onBackToHome: () -> Unit,
+    onNextLevel: (level: Int) -> Unit,
     viewModel: ResultsVM = hiltViewModel<ResultsVM, ResultsVM.Factory>(
         creationCallback = { factory -> factory.create(resultId) }
     )
@@ -19,6 +20,7 @@ fun ResultRoute(
     ResultsScreen(
         uiState = uiState,
         onTryAgain = { onTryAgain(uiState.level) },
-        onBackToHome = onBackToHome
+        onBackToHome = onBackToHome,
+        onNextLevel = onNextLevel
     )
 }

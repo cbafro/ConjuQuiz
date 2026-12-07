@@ -1,5 +1,7 @@
 package com.example.conjuquiz.data
 
+const val PASS_PERCENT = 100
+
 data class QuestionTemplate(val pronoun: String, val sentence: String)
 
 data class QuizLevel(val number: Int, val verb: String, val questions: List<QuestionTemplate>)
@@ -56,6 +58,8 @@ fun stripPronoun(form: String, pronoun: String): String {
         else -> trimmed
     }
 }
+
+fun hasNextLevel(level: Int): Boolean = QuizLevels.all.any { it.number == level + 1 }
 
 fun normalizeAnswer(text: String): String =
     text.trim().lowercase().replace('’', '\'').replace(Regex("\\s+"), " ")

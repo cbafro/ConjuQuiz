@@ -117,7 +117,8 @@ fun AppNavigation(
                     ResultRoute(
                         resultId = key.resultId,
                         onTryAgain = { level -> backStack.replaceTop(Quiz(level)) },
-                        onBackToHome = { backStack.popToHome() }
+                        onBackToHome = { backStack.popToHome() },
+                        onNextLevel = { level -> backStack.replaceTop(Quiz(level)) }
                     )
                 }
                 entry<SavedAnswers> {

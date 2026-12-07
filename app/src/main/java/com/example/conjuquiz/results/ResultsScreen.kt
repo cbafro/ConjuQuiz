@@ -26,6 +26,8 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.conjuquiz.data.PASS_PERCENT
+import com.example.conjuquiz.data.hasNextLevel
 import com.example.conjuquiz.ui.components.EmptyView
 import com.example.conjuquiz.ui.components.ErrorView
 import com.example.conjuquiz.ui.components.LoadingView
@@ -51,14 +53,18 @@ fun ResultsScreen(
     uiState: ResultsUiState,
     onTryAgain: () -> Unit,
     onBackToHome: () -> Unit,
+    onNextLevel: (level: Int) -> Unit,
     modifier: Modifier = Modifier
+
 ) {
+
     when (uiState.status) {
         ScreenStatus.Loading -> LoadingView("Loading results...", modifier)
         ScreenStatus.Error -> ErrorView("Error loading results", onRetry = {}, modifier)
         ScreenStatus.Empty -> EmptyView("No results found.", modifier)
         ScreenStatus.Content -> {
             val percent = if (uiState.total > 0) uiState.correct * 100 / uiState.total else 0
+            val canAdvance = percent >= PASS_PERCENT && hasNextLevel(uiState.level)
 
             Column(
                 modifier = modifier
@@ -121,11 +127,18 @@ fun ResultsScreen(
                         }
                     }
                 }
+
                 Button(
                     onClick = onTryAgain,
                     modifier = Modifier.fillMaxWidth()
                 ) { Text("Try again") }
 
+                if (canAdvance) {
+                    OutlinedButton(
+                        onClick = { onNextLevel(uiState.level + 1) },
+                        modifier = Modifier.fillMaxWidth()
+                    ) { Text("Next Level") }
+                }
 
                 OutlinedButton(
                     onClick = onBackToHome,
@@ -142,16 +155,15 @@ private fun ResultsScreenPreview() {
     ConjuQuizTheme {
         ResultsScreen(
             uiState = ResultsUiState(
-                correct = 3,
+                level = 1,
+                correct = 4,
                 total = 5,
-                mistakes = listOf(
-                    "Nous avont faim." to "avons",
-                    "Ils a deux frères." to "ont"
-                ),
+                mistakes = listOf("Nous avont faim." to "avons"),
                 status = ScreenStatus.Content
             ),
             onTryAgain = {},
-            onBackToHome = {}
+            onBackToHome = {},
+            onNextLevel = {}
         )
     }
 }
