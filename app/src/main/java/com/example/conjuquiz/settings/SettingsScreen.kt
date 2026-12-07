@@ -38,10 +38,12 @@ private val themeOptions = listOf("System default", "Light", "Dark")
  * @param onThemeChange called with the new theme when the user taps an option
  */
 @Composable
-fun SettingsScreen( uiState: SettingsUiState, onThemeSelected: (String) -> Unit,
-                    onRemindersToggled: (Boolean) -> Unit, modifier: Modifier = Modifier) {
-
-
+fun SettingsScreen(
+    uiState: SettingsUiState,
+    onThemeSelected: (String) -> Unit,
+    onRemindersToggled: (Boolean) -> Unit,
+    modifier: Modifier = Modifier
+) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -59,8 +61,8 @@ fun SettingsScreen( uiState: SettingsUiState, onThemeSelected: (String) -> Unit,
                     .fillMaxWidth()
                     .heightIn(min = 48.dp)
                     .selectable(
-                        selected = uiState.theme == option, // reads from the ui state
-                        onClick = { onThemeSelected (option) }, //sends to VM
+                        selected = uiState.theme == option,
+                        onClick = { onThemeSelected(option) },
                         role = Role.RadioButton
                     ),
                 verticalAlignment = Alignment.CenterVertically
@@ -76,13 +78,12 @@ fun SettingsScreen( uiState: SettingsUiState, onThemeSelected: (String) -> Unit,
                 .fillMaxWidth()
                 .heightIn(min = 48.dp)
                 .toggleable(
-                    value = uiState.reminders, //reads from the ui state
-                    onValueChange = { onRemindersToggled  }, // sends to the VM
+                    value = uiState.reminders,
+                    onValueChange = { onRemindersToggled(it) },
                     role = Role.Switch
                 ),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // label text takes up all the space the switch doesn't need
             Column(Modifier.weight(1f)) {
                 Text("Daily practice reminder", style = MaterialTheme.typography.bodyLarge)
                 Text("Get one notification a day", style = MaterialTheme.typography.bodySmall)
@@ -95,5 +96,12 @@ fun SettingsScreen( uiState: SettingsUiState, onThemeSelected: (String) -> Unit,
 @Preview(showBackground = true)
 @Composable
 private fun SettingsScreenPreview() {
-    ConjuQuizTheme { SettingsScreen( uiState = SettingsUiState(theme = "System default", reminders = false),onThemeSelected = {},onRemindersToggled = {})  }
+    ConjuQuizTheme {
+        SettingsScreen(
+            uiState = SettingsUiState(theme = "System default", reminders = false),
+            onThemeSelected = {},
+            onRemindersToggled = {}
+        )
+    }
 }
+
