@@ -20,11 +20,7 @@ class RoomResultsRep @Inject constructor(
         return dao.observeResultById(id)
     }
 
-
-
     //save the parent, get the new ID, and then attach that ID to all the children before saving them.
-
-
     override suspend fun saveResult(result: QuizResult, mistakes: List<Mistake>): Long {
         val resultId = dao.insertResult(result)
         val updatedMistakes = mistakes.map { it.copy(resultId = resultId) }

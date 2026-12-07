@@ -1,33 +1,38 @@
 package com.example.conjuquiz.saved
+
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.conjuquiz.data.reps.SavedAnswersRep
 import com.example.conjuquiz.ui.components.ScreenStatus
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class SavedAnswersVM @Inject constructor() : ViewModel() {
+class SavedAnswersVM @Inject constructor(
+    private val rep: SavedAnswersRep
+) : ViewModel() {
 
-    // will the saved answer  entity later this will temp keep also saved answer
-    private val uuiState = MutableStateFlow(SavedAnswerUiState (items = listOf(
-                SavedAnswerr(1, "Je fais les devoirs"),
-                SavedAnswerr(2, "Tu as mon coeur"),
-            ),
-            status = ScreenStatus.Content
-        )
-    )
-    val uiState: StateFlow<SavedAnswerUiState> = uuiState.asStateFlow()
-
-    fun removeAnswer(id: Long) {
-        uuiState.update { state ->
-            val newList = state.items.filterNot { it.id == id }
-            state.copy(
-                items = newList,
-                status = if (newList.isEmpty()) ScreenStatus.Empty else ScreenStatus.Content
+    // reads the saved answers from the database and turns them into screen state
+    val uiState: StateFlow<SavedAnswerUiState> = rep.observeAll()
+        .map { items ->
+            SavedAnswerUiState(
+                items = items,
+                status = if (items.isEmpty()) ScreenStatus.Empty else ScreenStatus.Content
             )
         }
+        .stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5000),
+            SavedAnswerUiState(items = emptyList(), status = ScreenStatus.Empty)
+        )
+
+    // deletes from the database; the list updates by itself
+    fun removeAnswer(id: Long) {
+        viewModelScope.launch { rep.remove(id) }
     }
 }

@@ -13,6 +13,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 import kotlinx.coroutines.Dispatchers
+import com.example.conjuquiz.daos.SavedAnswerDAO
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -27,6 +28,8 @@ object DBModule {
             .fallbackToDestructiveMigration(dropAllTables = true)
             .build()
 
+    @Provides
+    fun provideSavedAnswerDao(db: ConjuDB): SavedAnswerDAO = db.savedAnswerDao()
     @Provides
     fun provideQuizResultDao(db: ConjuDB): QuizResultDAO = db.quizResultDao()
 

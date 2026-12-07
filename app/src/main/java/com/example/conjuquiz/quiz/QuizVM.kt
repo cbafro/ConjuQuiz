@@ -19,12 +19,15 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.example.conjuquiz.data.reps.SavedAnswersRep
 
 @HiltViewModel(assistedFactory = QuizVM.Factory::class)
 class QuizVM @AssistedInject constructor(
     @Assisted private val level: Int,
     private val conjugationRep: ConjugationRep,
-    private val resultsRep: ResultsRep
+    private val resultsRep: ResultsRep,
+    private val savedAnswersRep: SavedAnswersRep
+
 ) : ViewModel() {
 
     @AssistedFactory
@@ -121,6 +124,12 @@ class QuizVM @AssistedInject constructor(
     }
 
     fun save() {
+        val state = _uiState.value
+        val question = state.current ?: return
+        if (state.saved) return
+        viewModelScope.launch {
+            savedAnswersRep.add(question.sentence.replace("____", question.correctAnswer))
+        }
         _uiState.update { it.copy(saved = true) }
     }
 }

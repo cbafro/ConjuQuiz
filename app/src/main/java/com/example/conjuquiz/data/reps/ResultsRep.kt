@@ -7,7 +7,6 @@ import kotlinx.coroutines.flow.Flow
 
 interface ResultsRep {
 
-
     fun observeAllResults(): Flow<List<QuizResultWithMistakes>>
     fun observeResultById(id: Long): Flow<QuizResultWithMistakes?>
     suspend fun saveResult(result: QuizResult, mistakes: List<Mistake>): Long

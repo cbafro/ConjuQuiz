@@ -9,6 +9,8 @@ import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
+import com.example.conjuquiz.data.reps.RoomSavedAnswersRep
+import com.example.conjuquiz.data.reps.SavedAnswersRep
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -21,4 +23,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindConjugationRepository(impl: RoomConjugationRep): ConjugationRep
+
+    @Binds
+    @Singleton
+    abstract fun bindSavedAnswersRep(impl: RoomSavedAnswersRep): SavedAnswersRep
 }
