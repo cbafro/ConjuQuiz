@@ -135,10 +135,13 @@ fun AppNavigation(
                 entry<VerbDetail> { key ->
                     VerbRoute(verb = key.verb)
                 }
-                entry<Settings> {
-                    SettingsRoute()
-                }
 
+                entry<Settings> {
+                    SettingsRoute(
+                        theme = theme,
+                        onThemeChange = onThemeChange
+                    )
+                }
                 entry<ExitQuizDialog>(metadata = DialogSceneStrategy.dialog()) {
                     ExitQuizDialogContent(
                         onLeave = { backStack.popToHome() },
