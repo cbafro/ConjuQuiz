@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room3.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.example.conjuquiz.daos.ConjugationDAO
+import com.example.conjuquiz.daos.LevelProgressDAO
 import com.example.conjuquiz.daos.QuizResultDAO
 import com.example.conjuquiz.data.ConjuDB
 import dagger.Module
@@ -28,6 +29,8 @@ object DBModule {
             .fallbackToDestructiveMigration(dropAllTables = true)
             .build()
 
+    @Provides
+    fun provideLevelProgressDao(db: ConjuDB): LevelProgressDAO = db.levelProgressDao()
     @Provides
     fun provideSavedAnswerDao(db: ConjuDB): SavedAnswerDAO = db.savedAnswerDao()
     @Provides

@@ -33,26 +33,19 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.conjuquiz.data.reps.LevelState
 import com.example.conjuquiz.ui.theme.ConjuQuizTheme
-
-// one level in the quiz: its number, the verb it practices, and whether the user can play it yet
-private data class Level(val number: Int, val verb: String, val unlocked: Boolean)
-
-// the levels shown on the home screen
-// TODO: unlock levels based on the users progress instead of hardcoding
-private val levels = listOf(
-    Level(1, "Avoir", true),
-    Level(2, "Aller", false),
-    Level(3, "Dire", false),
-    Level(4, "Être", false),
-)
 
 /**
  * the home screen: a welcome message, the level picker, and the button to start a quiz
  * @param onBeginQuiz called with the selected level number when the user taps "Begin Quiz"
  */
 @Composable
-fun HomeScreen(onBeginQuiz: (level: Int) -> Unit, modifier: Modifier = Modifier) {
+fun HomeScreen(
+    levels: List<LevelState>,
+    onBeginQuiz: (level: Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
     // the level the user has picked, starts at level 1
     var selected by rememberSaveable { mutableIntStateOf(1) }
 
@@ -99,7 +92,7 @@ fun HomeScreen(onBeginQuiz: (level: Int) -> Unit, modifier: Modifier = Modifier)
  */
 @Composable
 private fun LevelCard(
-    level: Level,
+    level: LevelState,
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -131,6 +124,9 @@ private fun LevelCard(
                 Icon(Icons.Filled.Lock, contentDescription = null)
             }
             Text(level.verb, style = MaterialTheme.typography.labelMedium)
+            if (level.unlocked && level.bestPercent > 0) {
+                Text("${level.bestPercent}%", style = MaterialTheme.typography.labelSmall)
+            }
         }
     }
 }
@@ -138,5 +134,13 @@ private fun LevelCard(
 @Preview(showBackground = true)
 @Composable
 private fun HomeScreenPreview() {
-    ConjuQuizTheme { HomeScreen(onBeginQuiz = {}) }
+    ConjuQuizTheme {
+        HomeScreen(
+            levels = listOf(
+                LevelState(1, "Avoir", true, 80),
+                LevelState(2, "Aller", false, 0)
+            ),
+            onBeginQuiz = {}
+        )
+    }
 }

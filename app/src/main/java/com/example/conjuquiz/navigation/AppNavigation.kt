@@ -26,6 +26,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.scene.DialogSceneStrategy
 import androidx.navigation3.ui.NavDisplay
+import com.example.conjuquiz.home.HomeRoute
 import com.example.conjuquiz.home.HomeScreen
 import com.example.conjuquiz.quiz.ExitQuizDialogContent
 import com.example.conjuquiz.quiz.QuizRoute
@@ -104,7 +105,7 @@ fun AppNavigation(
             sceneStrategy = remember { DialogSceneStrategy<NavKey>() },
             entryProvider = entryProvider {
                 entry<Home> {
-                    HomeScreen(onBeginQuiz = { level -> backStack.add(Quiz(level)) })
+                    HomeRoute(onBeginQuiz = { level -> backStack.add(Quiz(level)) })
                 }
                 entry<Quiz> { key ->
                     QuizRoute(

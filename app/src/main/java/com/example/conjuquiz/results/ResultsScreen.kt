@@ -86,7 +86,7 @@ fun ResultsScreen(
                         percent == 100 -> "Perfect!"
                         percent >= 80 -> "Great job!"
                         percent >= 50 -> "Good effort"
-                        else -> "Keep practising"
+                        else -> "Keep practicing"
                     },
                     style = MaterialTheme.typography.titleLarge
                 )
@@ -125,6 +125,8 @@ fun ResultsScreen(
                     onClick = onTryAgain,
                     modifier = Modifier.fillMaxWidth()
                 ) { Text("Try again") }
+
+
                 OutlinedButton(
                     onClick = onBackToHome,
                     modifier = Modifier.fillMaxWidth()

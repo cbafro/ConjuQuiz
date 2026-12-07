@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.conjuquiz.data.QuizLevels
 import com.example.conjuquiz.data.normalizeAnswer
 import com.example.conjuquiz.data.reps.ConjugationRep
+import com.example.conjuquiz.data.reps.LevelProgressRep
 import com.example.conjuquiz.data.reps.ResultsRep
 import com.example.conjuquiz.data.stripPronoun
 import com.example.conjuquiz.entities.Mistake
@@ -26,7 +27,8 @@ class QuizVM @AssistedInject constructor(
     @Assisted private val level: Int,
     private val conjugationRep: ConjugationRep,
     private val resultsRep: ResultsRep,
-    private val savedAnswersRep: SavedAnswersRep
+    private val savedAnswersRep: SavedAnswersRep,
+    private val levelProgressRep: LevelProgressRep
 
 ) : ViewModel() {
 
@@ -114,11 +116,13 @@ class QuizVM @AssistedInject constructor(
         }
         if (state.isSaving) return
         _uiState.update { it.copy(isSaving = true) }
+
         viewModelScope.launch {
             val resultId = resultsRep.saveResult(
                 QuizResult(level = level, score = state.correctCount, totalQtns = state.questions.size),
                 state.mistakes
             )
+            levelProgressRep.recordResult(level, state.correctCount * 100 / state.questions.size)
             _uiState.update { it.copy(isSaving = false, finishedResultId = resultId) }
         }
     }
