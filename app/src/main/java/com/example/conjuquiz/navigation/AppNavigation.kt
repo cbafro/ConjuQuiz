@@ -28,14 +28,14 @@ import androidx.navigation3.scene.DialogSceneStrategy
 import androidx.navigation3.ui.NavDisplay
 import com.example.conjuquiz.home.HomeScreen
 import com.example.conjuquiz.quiz.ExitQuizDialogContent
-import com.example.conjuquiz.quiz.QuizScreen
-import com.example.conjuquiz.results.ResultsScreen
+import com.example.conjuquiz.quiz.QuizRoute
+import com.example.conjuquiz.results.ResultRoute
 import com.example.conjuquiz.saved.RemoveSavedDialogContent
-import com.example.conjuquiz.saved.SavedAnswersScreen
-import com.example.conjuquiz.settings.SettingsScreen
-import com.example.conjuquiz.verbs.VerbDetailScreen
-import com.example.conjuquiz.verbs.VerbsScreen
-
+import com.example.conjuquiz.saved.SavedAnswersRoute
+import com.example.conjuquiz.saved.SavedAnswersVM
+import com.example.conjuquiz.settings.SettingsRoute
+import com.example.conjuquiz.verb.VerbRoute
+import com.example.conjuquiz.verbs.VerbssRoute
 // One item in the bottom navigation bar: the screen it opens, its label, and its icon.
 private data class Tab(val key: NavKey, val label: String, val icon: ImageVector)
 
@@ -102,24 +102,18 @@ fun AppNavigation(
             sceneStrategy = remember { DialogSceneStrategy<NavKey>() },
             entryProvider = entryProvider {
                 entry<Home> {
-                    // starts a quiz by pushing a quiz screen at the chosen level
                     HomeScreen(onBeginQuiz = { level -> backStack.add(Quiz(level)) })
                 }
                 entry<Quiz> { key ->
-                    QuizScreen(
+                    QuizRoute(
                         level = key.level,
                         onFinished = { resultId -> backStack.replaceTop(Results(resultId)) }
-                        // when the quiz ends, swap it for the results screen so
-                        // back doesn't return to a finished quiz. (Results id is hardcoded to 1L)
-                        onFinished = { backStack.replaceTop(Results(1L)) }
                     )
                 }
                 entry<Results> { key ->
-                    ResultsScreen(
+                    ResultRoute(
                         resultId = key.resultId,
                         onTryAgain = { level -> backStack.replaceTop(Quiz(level)) },
-                        // replace results with a fresh quiz
-                        onTryAgain = { backStack.replaceTop(Quiz(1)) },
                         onBackToHome = { backStack.popToHome() }
                     )
                 }
@@ -138,18 +132,14 @@ fun AppNavigation(
                     SettingsRoute()
                 }
 
-                // dialog shown when the user tries to leave a quiz in progress
                 entry<ExitQuizDialog>(metadata = DialogSceneStrategy.dialog()) {
                     ExitQuizDialogContent(
                         onLeave = { backStack.popToHome() },
                         onStay = { backStack.pop() }
                     )
                 }
-                entry<RemoveSavedDialog> { key ->
+                entry<RemoveSavedDialog>(metadata = DialogSceneStrategy.dialog()) { key ->
                     val vm: SavedAnswersVM = hiltViewModel()
-
-                // dialog asking to confirm removing a saved answer.
-                entry<RemoveSavedDialog>(metadata = DialogSceneStrategy.dialog()) {
                     RemoveSavedDialogContent(
                         onRemove = {
                             vm.removeAnswer(key.questionId)
