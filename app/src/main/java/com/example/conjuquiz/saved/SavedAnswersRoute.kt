@@ -8,14 +8,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 
 @Composable
-fun SavedAnswersRoute(onRemoveRequested: (questionId: Long) -> Unit, //// brings a delete confirm dialog in the app nav
-
+fun SavedAnswersRoute(
+    onRemoveRequested: (Long) -> Unit,
     viewModel: SavedAnswersVM = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     SavedAnswersScreen(
         uiState = uiState,
         onRemove = onRemoveRequested,
-
     )
 }

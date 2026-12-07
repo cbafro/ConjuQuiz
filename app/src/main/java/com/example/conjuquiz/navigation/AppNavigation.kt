@@ -65,6 +65,8 @@ fun AppNavigation(
     // the most recent tab screen in the backstack
     val currentTab = backStack.lastOrNull { key -> tabs.any { it.key == key } } ?: Home
 
+    val savedVm: SavedAnswersVM = hiltViewModel()
+
     Scaffold(
         // top area
         topBar = {
@@ -118,9 +120,12 @@ fun AppNavigation(
                     )
                 }
                 entry<SavedAnswers> {
-                    SavedAnswersRoute(onRemoveRequested = { questionId ->
-                        backStack.add(RemoveSavedDialog(questionId))
-                    })
+                    SavedAnswersRoute(
+                        viewModel = savedVm,
+                        onRemoveRequested = { questionId ->
+                            backStack.add(RemoveSavedDialog(questionId))
+                        }
+                    )
                 }
                 entry<Verbs> {
                     VerbssRoute(onVerbClick = { verb -> backStack.add(VerbDetail(verb)) })
@@ -139,10 +144,9 @@ fun AppNavigation(
                     )
                 }
                 entry<RemoveSavedDialog>(metadata = DialogSceneStrategy.dialog()) { key ->
-                    val vm: SavedAnswersVM = hiltViewModel()
                     RemoveSavedDialogContent(
                         onRemove = {
-                            vm.removeAnswer(key.questionId)
+                            savedVm.removeAnswer(key.questionId)
                             backStack.pop()
                         },
                         onCancel = { backStack.pop() }
