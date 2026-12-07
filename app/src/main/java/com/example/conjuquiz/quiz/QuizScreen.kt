@@ -72,6 +72,7 @@ fun QuizScreen(
     }
 }
 
+// displays the actual quiz questions and handles the users answers
 @Composable
 private fun QuizContent(
     state: QuizUiState,
@@ -83,6 +84,7 @@ private fun QuizContent(
 ) {
     val question = state.current ?: return
 
+    // arranges quiz elements vertically
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -90,11 +92,16 @@ private fun QuizContent(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
+        // displays difficulty level and current question number
         Text(
             "Level ${state.level} · Question ${state.index + 1} of ${state.questions.size}",
             style = MaterialTheme.typography.titleMedium
         )
+
+        // displays the sentence and the french verb being conjugated
         Text("${question.sentence} (${question.verb})", style = MaterialTheme.typography.headlineSmall)
+
+        // creates a text field where user can enter their answer
         OutlinedTextField(
             value = state.answer,
             onValueChange = onAnswerChange,
@@ -127,8 +134,10 @@ private fun QuizContent(
     }
 }
 
+// displays feedback after the user submits an answer
 @Composable
 private fun FeedbackRow(correct: Boolean, correctAnswer: String) {
+    // chooses a color depending on whether the answer is correct
     val color = if (correct) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -147,6 +156,7 @@ private fun FeedbackRow(correct: Boolean, correctAnswer: String) {
     }
 }
 
+// creates the confirmation dialog shown when the user tries to leave the quiz
 @Composable
 fun ExitQuizDialogContent(onLeave: () -> Unit, onStay: () -> Unit) {
     ConfirmDialog(

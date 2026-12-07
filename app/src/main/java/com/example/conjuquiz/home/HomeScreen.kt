@@ -35,8 +35,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.conjuquiz.ui.theme.ConjuQuizTheme
 
+// one level in the quiz: its number, the verb it practices, and whether the user can play it yet
 private data class Level(val number: Int, val verb: String, val unlocked: Boolean)
 
+// the levels shown on the home screen
+// TODO: unlock levels based on the users progress instead of hardcoding
 private val levels = listOf(
     Level(1, "Avoir", true),
     Level(2, "Aller", false),
@@ -44,8 +47,13 @@ private val levels = listOf(
     Level(4, "Être", false),
 )
 
+/**
+ * the home screen: a welcome message, the level picker, and the button to start a quiz
+ * @param onBeginQuiz called with the selected level number when the user taps "Begin Quiz"
+ */
 @Composable
 fun HomeScreen(onBeginQuiz: (level: Int) -> Unit, modifier: Modifier = Modifier) {
+    // the level the user has picked, starts at level 1
     var selected by rememberSaveable { mutableIntStateOf(1) }
 
     Column(
@@ -61,6 +69,7 @@ fun HomeScreen(onBeginQuiz: (level: Int) -> Unit, modifier: Modifier = Modifier)
             style = MaterialTheme.typography.bodyLarge
         )
         HorizontalDivider()
+        // level picker: one card per level, side by side
         Text("Levels", style = MaterialTheme.typography.titleMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             levels.forEach { level ->
@@ -73,6 +82,7 @@ fun HomeScreen(onBeginQuiz: (level: Int) -> Unit, modifier: Modifier = Modifier)
             }
         }
         Text("Level $selected", style = MaterialTheme.typography.titleMedium)
+        // starts the quiz at the selected level
         Button(onClick = { onBeginQuiz(selected) }, modifier = Modifier.fillMaxWidth()) {
             Text("Begin Quiz")
             Spacer(Modifier.width(8.dp))
@@ -81,6 +91,12 @@ fun HomeScreen(onBeginQuiz: (level: Int) -> Unit, modifier: Modifier = Modifier)
     }
 }
 
+/**
+ * a single tappable level card showing the level number and its verb
+ * locked levels are disabled and can't be selected
+ * @param selected whether this is the currently picked level (draws a highlighted border)
+ * @param onClick called when the user taps an unlocked card
+ */
 @Composable
 private fun LevelCard(
     level: Level,

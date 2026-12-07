@@ -35,6 +35,13 @@ private val sampleSaved = listOf(
     SavedAnswerr(3, "Il a un gâteau"),
 )
 
+/**
+ * shows the list of answers the user saved during quizzes
+ * displays a loading, error, empty, or list view depending on the status
+ * @param onRemove called with the saved answer's id when the user taps the delete button
+ * @param status which view to show (defaults to the normal list)
+ * @param onRetry called when the user taps retry on the error view
+ */
 @Composable
 fun SavedAnswersScreen(
     uiState: SavedAnswerUiState,
@@ -79,6 +86,11 @@ fun SavedAnswersScreen(
     }
 }
 
+/**
+ * confirmation dialog shown before removing a saved answer.
+ * @param onRemove called when the user confirms the removal
+ * @param onCancel called when the user backs out
+ */
 @Composable
 fun RemoveSavedDialogContent(onRemove: () -> Unit, onCancel: () -> Unit) {
     ConfirmDialog(

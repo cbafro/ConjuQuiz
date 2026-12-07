@@ -31,7 +31,21 @@ import com.example.conjuquiz.ui.components.ErrorView
 import com.example.conjuquiz.ui.components.LoadingView
 import com.example.conjuquiz.ui.components.ScreenStatus
 import com.example.conjuquiz.ui.theme.ConjuQuizTheme
+// one wrong answer: what the user typed and what the right answer was
+private data class Mistake(val yourAnswer: String, val correctAnswer: String)
 
+private val sampleMistakes = listOf(
+    Mistake("Je fait", "Je fais"),
+    Mistake("Il ont", "Il a"),
+)
+
+/**
+ * shows the results after a quiz: score, a summary, the mistakes, and buttons
+ * to try again or go home.
+ * @param resultId which result to show (not used yet, the data below is hardcoded)
+ * @param onTryAgain called when the user taps "Try again"
+ * @param onBackToHome called when the user taps "Back to Home"
+ */
 @Composable
 fun ResultsScreen(
     uiState: ResultsUiState,
