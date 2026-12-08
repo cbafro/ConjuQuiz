@@ -17,7 +17,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
@@ -35,6 +34,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.conjuquiz.data.reps.LevelState
 import com.example.conjuquiz.ui.theme.ConjuQuizTheme
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material3.Card
 
 /**
  * the home screen: a welcome message, the level picker, and the button to start a quiz
@@ -56,27 +61,40 @@ fun HomeScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text("Welcome to ConjuQuiz", style = MaterialTheme.typography.headlineSmall)
+        Text("Welcome to ConjuQuiz", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
         Text(
             "Test your French conjugations by filling in the blank with the correct conjugation.",
             style = MaterialTheme.typography.bodyLarge
         )
-        HorizontalDivider()
-        // level picker: one card per level, side by side
-        Text("Levels", style = MaterialTheme.typography.titleMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            levels.forEach { level ->
-                LevelCard(
-                    level = level,
-                    selected = level.number == selected,
-                    onClick = { selected = level.number },
-                    modifier = Modifier.weight(1f)
-                )
+        // level picker: one tile per level, stacked inside a card
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text("Levels", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+                levels.forEach { level ->
+                    LevelCard(
+                        level = level,
+                        selected = level.number == selected,
+                        onClick = { selected = level.number },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             }
         }
         Text("Level $selected", style = MaterialTheme.typography.titleMedium)
         // starts the quiz at the selected level
-        Button(onClick = { onBeginQuiz(selected) }, modifier = Modifier.fillMaxWidth()) {
+        Button(
+            onClick = { onBeginQuiz(selected) },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
+        ) {
             Text("Begin Quiz")
             Spacer(Modifier.width(8.dp))
             Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
@@ -105,32 +123,50 @@ private fun LevelCard(
     OutlinedCard(
         onClick = onClick,
         enabled = level.unlocked,
-        border = if (selected) {
-            BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
-        } else {
-            CardDefaults.outlinedCardBorder(level.unlocked)
-        },
+        colors = CardDefaults.outlinedCardColors(
+            containerColor = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+        ),
+        border = BorderStroke(
+            if (selected) 2.dp else 1.dp,
+            if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+        ),
         modifier = modifier
             .heightIn(min = 72.dp)
             .semantics { contentDescription = description }
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            if (level.unlocked) {
-                Text("${level.number}", style = MaterialTheme.typography.titleLarge)
-            } else {
-                Icon(Icons.Filled.Lock, contentDescription = null)
+            // round badge: level number, or a lock
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .background(if (level.unlocked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline, CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                if (level.unlocked) {
+                    Text("${level.number}", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onPrimary)
+                } else {
+                    Icon(Icons.Filled.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.surface)
+                }
             }
-            Text(level.verb, style = MaterialTheme.typography.labelMedium)
-            if (level.unlocked && level.bestPercent > 0) {
-                Text("${level.bestPercent}%", style = MaterialTheme.typography.labelSmall)
+            Column(modifier = Modifier.weight(1f)) {
+                Text(level.verb, style = MaterialTheme.typography.titleMedium)
+                if (level.unlocked && level.bestPercent > 0) {
+                    Text("Best: ${level.bestPercent}%", style = MaterialTheme.typography.labelMedium)
+                }
+            }
+            if (selected) {
+                Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             }
         }
     }
 }
-
 @Preview(showBackground = true)
 @Composable
 private fun HomeScreenPreview() {
