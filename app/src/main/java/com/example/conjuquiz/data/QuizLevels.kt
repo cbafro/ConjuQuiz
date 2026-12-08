@@ -11,7 +11,7 @@ object QuizLevels {
     val all = listOf(
         QuizLevel(
             1, "avoir", listOf(
-                QuestionTemplate("je", "Je ____ des allergies au pollen."),
+                QuestionTemplate("je", "Je/j' ____ des allergies au pollen."),
                 QuestionTemplate("tu", "Tu ____ un chat."),
                 QuestionTemplate("nous", "Nous ____ faim."),
                 QuestionTemplate("vous", "Vous ____ raison."),
