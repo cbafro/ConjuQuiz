@@ -4,8 +4,8 @@ import androidx.compose.ui.graphics.Color
 
 
 // light mode colors
-val PrimaryContainerLight = Color(0xFFEDE7F6)
-val OnPrimaryContainerLight = Color(0xFF26143F)
+val LevelCardLight = Color(0xFFEDE7F6)
+val LevelCardTextLight = Color(0xFF26143F)
 val OutlineVariantLight = Color(0xFFB39DDB)
 val PrimaryLight = Color(0xFF5E35B1)
 val OnPrimaryLight = Color(0xFFFFFFFF)
@@ -21,8 +21,8 @@ val ErrorContainerLight = Color(0xFFFFDAD6)
 
 // dark mode colors
 
-val PrimaryContainerDark = Color(0xFF352A52)
-val OnPrimaryContainerDark = Color(0xFFEADDFF)
+val LevelCardDark = Color(0xFF352A52)
+val LevelCardTextDark = Color(0xFFEADDFF)
 val OutlineVariantDark = Color(0xFF7A6A9E)
 val PrimaryDark = Color(0xFFCFBCFF)
 val OnPrimaryDark = Color(0xFF381E72)
