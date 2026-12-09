@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.conjuquiz.ui.theme.ConjuQuizTheme
+import androidx.compose.material3.OutlinedButton
 
 // these strings must match what MainActivity checks ("Dark", "Light", anything else = system)
 private val themeOptions = listOf("System default", "Light", "Dark")
@@ -89,6 +90,16 @@ fun SettingsScreen(
                 Text("Get one notification a day", style = MaterialTheme.typography.bodySmall)
             }
             Switch(checked = uiState.reminders, onCheckedChange = null)
+        }
+
+        // crashalytics button
+        HorizontalDivider()
+        Text("Developer", style = MaterialTheme.typography.titleMedium)
+        OutlinedButton(
+            onClick = { throw RuntimeException("Test crash from ConjuQuiz") },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Send test crash")
         }
     }
 }
