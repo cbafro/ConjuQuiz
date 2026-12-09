@@ -82,6 +82,7 @@ November 28th: Discussed on the comments provided by the Prof(proper commiting )
 1. API implementation:  completed  
 2. Basic Project Models and View Models/Room : completed 
 3. Fixing front end creating and adjusting the issues:  Almost Complete
+4. Tests and CrashAnalytics Reports
 
 Mentioned other additional  fixes : making the verbs conjugated display, connecting results with the mistakes, fixing the (je ai)
 
@@ -121,6 +122,7 @@ December 5th: review what was discussed in the previous  meeting and the progres
 3. Fixing the (je ai): Almost Complete
 4. Fixing file structure : 
 5. Locking Levels 
+6. 4. Tests and CrashAnalytics Reports: Almost Complete
 
 
 | **Field** | **Details**               |
@@ -140,7 +142,9 @@ December 8th: review what was discussed in the previous  meeting and the progres
 3. Fixing the (je ai):  Complete
 4. Fixing file structure : Complete
 5. Locking Levels : Complete
-6. Finishing Touches
+6. Tests and CrashAnalytics Reports: Complete
+7. Finishing Touches
+
 
 
 | **Field** | **Details**               |
