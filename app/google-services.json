@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "11372417279",
+    "project_id": "conjuquiz",
+    "storage_bucket": "conjuquiz.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:11372417279:android:a8106b86799d714b893cca",
+        "android_client_info": {
+          "package_name": "com.example.conjuquiz"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCnCNuOXBMORjYIFlYP_kOG-H-Y8fUlgrY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
