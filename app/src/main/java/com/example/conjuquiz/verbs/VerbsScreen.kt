@@ -73,7 +73,7 @@ fun VerbDetailScreen(
 ) {
     when (uiState.status) {
         ScreenStatus.Loading -> LoadingView("Loading conjugations…", modifier)
-        ScreenStatus.Error -> ErrorView("Error loading conjugations, check your connection", onRetry, modifier)
+        ScreenStatus.Error -> ErrorView("No internet connection. Please check your Wi-Fi and try again.", onRetry, modifier)
         ScreenStatus.Empty -> EmptyView("No conjugations for ${uiState.verb} yet.", modifier)
         ScreenStatus.Content -> LazyVerticalGrid(
             columns = GridCells.Fixed(2),

@@ -18,7 +18,8 @@ import kotlinx.coroutines.launch
 @HiltViewModel(assistedFactory = VerbVM.Factory::class)
 class VerbVM @AssistedInject constructor(
     @Assisted private val verbArg: String,
-    private val conjugationRep: ConjugationRep
+    private val conjugationRep: ConjugationRep,
+    private val networkMonitor: NetworkMonitor
 ) : ViewModel() {
 
     @AssistedFactory
@@ -45,6 +46,13 @@ class VerbVM @AssistedInject constructor(
     fun load() {
         viewModelScope.launch {
             _uiState.update { it.copy(status = ScreenStatus.Loading) }
+
+            // Check for internet connection
+            if (!networkMonitor.isOnline()) {
+                _uiState.update { it.copy(status = ScreenStatus.Error) }
+                return@launch
+            }
+
             try {
                 val indicatif = conjugationRep.getConjugation(verbArg).moods["indicatif"].orEmpty()
                 val sections = tenses.mapNotNull { (key, label) ->
