@@ -14,10 +14,6 @@ class SettingsVM @Inject constructor() : ViewModel() {
     private val uuiState = MutableStateFlow(SettingsUiState())
     val uiState: StateFlow<SettingsUiState> = uuiState.asStateFlow()
 
-    fun onThemeSelected(theme: String) {
-        uuiState.update { it.copy(theme = theme) }
-    }
-
     fun onRemindersToggled(enabled: Boolean) {
         uuiState.update { it.copy(reminders = enabled) }
     }

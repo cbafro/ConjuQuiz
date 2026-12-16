@@ -72,25 +72,6 @@ fun SettingsScreen(
                 Text(option, modifier = Modifier.padding(start = 12.dp))
             }
         }
-        HorizontalDivider()
-        // reminder section: the whole row toggles the switch
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 48.dp)
-                .toggleable(
-                    value = uiState.reminders,
-                    onValueChange = { onRemindersToggled(it) },
-                    role = Role.Switch
-                ),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text("Daily practice reminder", style = MaterialTheme.typography.bodyLarge)
-                Text("Get one notification a day", style = MaterialTheme.typography.bodySmall)
-            }
-            Switch(checked = uiState.reminders, onCheckedChange = null)
-        }
 
         // crashalytics button
         HorizontalDivider()

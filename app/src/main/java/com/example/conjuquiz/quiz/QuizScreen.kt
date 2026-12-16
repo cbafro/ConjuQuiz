@@ -30,6 +30,15 @@ import com.example.conjuquiz.ui.components.ConfirmDialog
 import com.example.conjuquiz.ui.components.ErrorView
 import com.example.conjuquiz.ui.components.LoadingView
 import com.example.conjuquiz.ui.theme.ConjuQuizTheme
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.LifecycleStartEffect
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.WorkManager
+import java.util.concurrent.TimeUnit
 
 @Composable
 fun QuizRoute(
@@ -43,6 +52,34 @@ fun QuizRoute(
 
     LaunchedEffect(state.finishedResultId) {
         state.finishedResultId?.let(onFinished)
+    }
+
+    // NOTIFICATION FOR UNFINISHED QUIZ
+
+    val context = LocalContext.current
+
+    // ask to send notifications
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    LaunchedEffect(Unit) {
+        if (Build.VERSION.SDK_INT >= 33) permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
+
+    LifecycleStartEffect(Unit) {
+        // user is here, so cancel the reminder
+        WorkManager.getInstance(context).cancelAllWorkByTag("reminder")
+
+        // when the user leaves
+        onStopOrDispose {
+            // user left before finishing, so remind them in 5 seconds
+            if (viewModel.uiState.value.finishedResultId == null) {
+                val request = OneTimeWorkRequestBuilder<QuizReminder>()
+                    .setInitialDelay(7, TimeUnit.SECONDS)
+                    .addTag("reminder")
+                    .build()
+                // hands reminder to android to run later
+                WorkManager.getInstance(context).enqueue(request)
+            }
+        }
     }
 
     QuizScreen(
