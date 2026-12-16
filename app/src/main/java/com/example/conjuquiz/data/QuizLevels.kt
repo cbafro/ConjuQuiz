@@ -59,6 +59,7 @@ fun stripPronoun(form: String, pronoun: String): String {
     }
 }
 
+// looks through available levels to see if there is a next level
 fun hasNextLevel(level: Int): Boolean = QuizLevels.all.any { it.number == level + 1 }
 
 fun normalizeAnswer(text: String): String =

@@ -60,7 +60,7 @@ fun SavedAnswersScreen(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             item {
-                Text("Saved Answers", style = MaterialTheme.typography.titleLarge)
+                Text("Saved Answers:", style = MaterialTheme.typography.titleLarge)
             }
             items(uiState.items, key = { it.id }) { saved ->
                 OutlinedCard(Modifier.fillMaxWidth()) {

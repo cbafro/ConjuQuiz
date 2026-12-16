@@ -118,6 +118,7 @@ fun AppNavigation(
                         resultId = key.resultId,
                         onTryAgain = { level -> backStack.replaceTop(Quiz(level)) },
                         onBackToHome = { backStack.popToHome() },
+                        // replaces screen with next level quiz
                         onNextLevel = { level -> backStack.replaceTop(Quiz(level)) }
                     )
                 }
